@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Godlove Group — From South Africa to the World</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0B1220;color:white}
+a{color:inherit;text-decoration:none}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#0B1220;z-index:10;border-bottom:1px solid #222}
+.logo{font-weight:900;font-size:22px}.logo span{color:#F5C451}
+.btn{background:#F5C451;color:#0B1220;padding:11px 20px;border-radius:30px;font-weight:800;border:0;cursor:pointer}
+.btn2{border:1px solid #F5C451;padding:10px 18px;border-radius:30px;font-weight:700;background:transparent;color:white;cursor:pointer}
+.hero{padding:50px 5% 30px;text-align:center}
+.hero h1{font-size:42px;line-height:1.1}.hero h1 span{color:#F5C451}
+.hero p{color:#B8C0D1;margin:15px auto;max-width:600px;line-height:1.6}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.badges span{background:#16203A;padding:8px 14px;border-radius:20px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 5%}
+.card{background:#141D33;border:1px solid #22304F;padding:22px;border-radius:20px;cursor:pointer}
+.card:hover{border-color:#F5C451}
+.card h3{margin:10px 0}.card p{color:#B8C0D1;font-size:14px;line-height:1.5}
+.card b{color:#F5C451}
+.section{padding:30px 5%}.section h2{font-size:28px;margin-bottom:10px}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.course{background:white;color:#0B1220;border-radius:18px;overflow:hidden}
+.course img{width:100%;height:150px;object-fit:cover}
+.course div{padding:16px}.course p{font-size:13px;color:#555;margin:8px 0}
+.price{font-weight:900;font-size:20px}
+.pay{font-size:12px;color:#666;margin-top:8px}
+#portal{display:none;padding:20px 5%}
+.dash{background:#141D33;border-radius:20px;padding:22px}
+.bar{height:10px;background:#333;border-radius:10px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#F5C451;width:65%}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px}
+.mini{flex:1;min-width:140px;background:#0B1220;padding:15px;border-radius:15px}
+#chatBtn{position:fixed;bottom:20px;right:20px;background:#F5C451;color:#0B1220;padding:14px 20px;border-radius:30px;font-weight:900;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:99}
+#chatBox{display:none;position:fixed;bottom:80px;right:20px;width:330px;max-width:90vw;background:white;color:#111;border-radius:18px;overflow:hidden;z-index:99;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#chatBox header{background:#0B1220;color:white;padding:14px}
+#msgs{height:280px;overflow:auto;padding:12px;font-size:14px}
+.msg{margin:8px 0;padding:10px 12px;border-radius:14px;max-width:85%}.me{background:#F5C451;margin-left:auto}.ai{background:#EEE}
+#chatInput{display:flex;border-top:1px solid #ddd}#chatInput input{flex:1;padding:12px;border:0;outline:0}#chatInput button{background:#0B1220;color:#F5C451;padding:0 16px;border:0;font-weight:800}
+footer{text-align:center;padding:30px;color:#888;font-size:13px}
+@media(max-width:700px){.grid,.courses{grid-template-columns:1fr}.hero h1{font-size:32px}}
+.socialGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.socialBox{background:#141D33;padding:20px;border-radius:18px;text-align:center}
+@media(max-width:700px){.socialGrid{grid-template-columns:1fr 1fr}}
+/* HEADER - PICTURE BLENDED INTO COLOR, TEXT CLEAR */
+.hero{
+position: relative;
+background-color: #0B1220;
+overflow: hidden;
+padding-top: 70px;
+padding-bottom: 50px;
+border-radius: 0 0 30px 30px;
+}
+.hero::before{
+content: "";
+position: absolute;
+inset: 0;
+background-image: url('godlove.jpg');
+background-size: cover;
+background-position: center 30%;
+opacity: 0.22; /* <-- PICTURE OPACITY: 0.22 = very soft, blended. Change to 0.30 if you want it a bit stronger */
+}
+.hero::after{
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(to bottom, rgba(11,18,32,0.2), #0B1220 95%);
+}
+.hero > *{
+position: relative;
+z-index: 2; /* <-- This puts TEXT + BUTTONS ON TOP, 100% clear */
+}
+.hero h1, .hero p{
+text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">GODLOVE <span>GROUP</span> <small style="font-size:11px;color:#888">🇿🇦 South Africa</small></div>
+<div style="display:flex;gap:8px"><button class="btn2" onclick="showHome()">Home</button><button class="btn" onclick="showPortal()">Login / Portal →</button></div>
+</header>
+
+<div id="home">
+<div class="hero">
+<p style="color:#F5C451;font-weight:800;letter-spacing:1px">★ GODLOVE GROUP PTY LTD • JOHANNESBURG, SOUTH AFRICA</p>
+<h1>let's be rich <span>together !!</span><br>Learn. Trade. Grow.</h1>
+<p>Discover your path to financial freedom.</p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+<button class="btn" onclick="showPortal()">Enter Ecosystem →</button>
+<button class="btn2" onclick="openChat()">Ask Godlove AI 💬</button>
+</div>
+<div class="badges"><span>✔ 12,400+ Students</span><span>✔ PayFast • Yoco • Ozow</span><span>✔ Prices in Rand (ZAR)</span><span>✔ 24/7 AI Support</span></div>
+</div>
+
+<div class="grid">
+<div class="card" onclick="showPortal()"><div style="font-size:28px">🎓</div><h3>1. LEARN — Godlove University</h3><p>Forex & Stocks courses from Beginner to Advanced. Certificates included.</p><br><b>Explore Courses →</b></div>
+<div class="card" onclick="showPortal()"><div style="font-size:28px">🤖</div><h3>2. TRADE — Patrex Pro</h3><p>Automated trading robot. Your money works while you sleep.</p><br><b>See Patrex Pro →</b></div>
+<div class="card"><div style="font-size:28px">🛍️</div><h3>3. SHOP — Fashion & Ecommerce</h3><p>Premium fashion, beauty & products. Delivered across SA.</p><br><b>Shop Now →</b></div>
+<div class="card"><div style="font-size:28px">🚐</div><h3>4. TRAVEL — Transport</h3><p>Safe transport & logistics across South Africa.</p><br><b>Book Transport →</b></div>
+<div class="card"><div style="font-size:28px">🌾</div><h3>5. GROW — Agriculture</h3><p>Invest in farming. Grow with the land.</p><br><b>Invest →</b></div>
+<div class="card"><div style="font-size:28px">🤝</div><h3>6. CONNECT — Community</h3><p>Join 12,000+ members. Events, mentorship, VIP group.</p><br><b>Join Community →</b></div>
+</div>
+
+<div class="section"><h2>Popular Courses — Godlove University</h2><p style="color:#B8C0D1;margin-bottom:15px">Pay in Rand. Secure checkout with PayFast, Yoco & Ozow.</p>
+<div class="courses">
+<div class="course"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600"><div><h3>Forex Beginner</h3><p>Learn Forex from zero. 28 lessons • Certificate</p><div class="price">R1,499 <s style="font-size:13px;color:#999">R2,999</s></div><button class="btn" style="width:100%;margin-top:10px" onclick="buy('Forex Beginner')">Enroll Now</button><div class="pay">Pay with PayFast • Yoco • Ozow • SnapScan • Capitec Pay</div></div></div>
+<div class="course"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600"><div><h3>Stocks Masterclass</h3><p>US & JSE Stocks. 34 lessons • Live trading</p><div class="price">R2,499</div><button class="btn" style="width:100%;margin-top:10px" onclick="buy('Stocks Masterclass')">Enroll Now</button><div class="pay">Pay with PayFast • Yoco • Ozow • SnapScan</div></div></div>
+<div class="course"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600"><div><h3>Patrex Pro — Monthly</h3><p>Automated robot + signals + VIP support</p><div class="price">R999 <span style="font-size:13px">/month</span></div><button class="btn" style="width:100%;margin-top:10px" onclick="buy('Patrex Pro')">Activate Patrex Pro</button><div class="pay">Pay with PayFast • Yoco • Ozow • EFT</div></div></div>
+</div></div>
+</div>
+
+<!-- SOCIAL PROOF -->
+<div class="section" style="text-align:center">
+<h2>Follow The Movement 🇿🇦</h2>
+<p style="color:#B8C0D1">The biggest trading community in Africa.</p>
+<div class="socialGrid">
+<div class="socialBox"><div style="font-size:28px">▶️</div><h3 style="font-size:24px;color:#F5C451">835K</h3><p style="font-size:13px;color:#B8C0D1">YouTube Subscribers<br>1,975 Videos • 16.7M Views</p><br><button class="btn" onclick="window.open('https://www.youtube.com/@ndemazeahgodlove','_blank')">Subscribe →</button></div>
+<div class="socialBox"><div style="font-size:28px">📸</div><h3 style="font-size:24px;color:#F5C451">57.5K</h3><p style="font-size:13px;color:#B8C0D1">Instagram<br>@ndemazeahgodlove</p><br><button class="btn" onclick="window.open('https://www.instagram.com/ndemazeahgodlove','_blank')">Follow →</button></div>
+<div class="socialBox"><div style="font-size:28px">⭐</div><h3 style="font-size:24px;color:#F5C451">4.3 / 5</h3><p style="font-size:13px;color:#B8C0D1">Trustpilot<br>110+ Reviews</p><br><button class="btn" onclick="window.open('https://godloveuniversity.com','_blank')">Visit University →</button></div>
+<div class="socialBox"><div style="font-size:28px">🌍</div><h3 style="font-size:24px;color:#F5C451">1M+</h3><p style="font-size:13px;color:#B8C0D1">Community Reach<br>SA • Cameroon & Beyond</p><br><button class="btn" onclick="showPortal()">Join Ecosystem →</button></div>
+</div>
+</div>
+
+<div id="portal">
+<div class="dash">
+<h2>Welcome back 👋</h2><p style="color:#B8C0D1">One account for everything. Johannesburg, South Africa</p>
+<div class="row"><div class="mini"><small>FOREX COURSE</small><h3>65% Complete</h3><div class="bar"><i></i></div><button class="btn" onclick="alert('Continue: Lesson 19 - Risk Management')">Continue Learning →</button></div>
+<div class="mini"><small>PATREX PRO</small><h3 style="color:#2ecc71">● ACTIVE</h3><p style="font-size:13px;color:#B8C0D1">Balance: R12,450 • This month: +R1,820</p></div>
+<div class="mini"><small>CERTIFICATE</small><h3>🎓 Ready soon</h3><p style="font-size:13px;color:#B8C0D1">Finish 100% to unlock certificate</p></div></div>
+<br><button class="btn2" onclick="showHome()">← Back to Home</button>
+</div>
+</div>
+
+<div id="chatBtn" onclick="openChat()">💬 Godlove AI</div>
+<div id="chatBox">
+<header><b>Godlove AI</b> <span style="color:#2ecc71">● Online</span> <span style="float:right;cursor:pointer" onclick="closeChat()">✕</span><br><small>here for you</small></header>
+<div id="msgs"><div class="msg ai">Hello! I'm Godlove AI. How can I help you?"</div></div>
+<div id="chatInput"><input id="q" placeholder="Ask me anything..."><button onclick="ask()">Send</button></div>
+</div>
+
+<footer>© 2026 Godlove Group Pty Ltd • Johannesburg, South Africa • Ecosystem built by CAISY</footer>
+
+<script>
+function showPortal(){document.getElementById('home').style.display='none';document.getElementById('portal').style.display='block';window.scrollTo(0,0)}
+function showHome(){document.getElementById('portal').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+function openChat(){document.getElementById('chatBox').style.display='block'}
+function closeChat(){document.getElementById('chatBox').style.display='none'}
+function buy(p){alert('Demo Checkout for '+p+'\n\nIn real version: PayFast / Yoco / Ozow opens here.\nPay in Rand (ZAR). Secure.');showPortal()}
+function ask(){
+let v=document.getElementById('q').value;if(!v) return;
+let m=document.getElementById('msgs');m.innerHTML+='<div class="msg me">'+v+'</div>';
+let low=v.toLowerCase();let ans="Great question! For beginners I recommend Forex Beginner - R1,499. It takes you from zero to trading in 28 lessons. Want me to enroll you?";
+if(low.includes('patrex')||low.includes('robot')) ans="Patrex Pro is R999/month. Automated robot + signals + VIP support. You can pay with PayFast, Yoco or Ozow. Want to activate it?";
+if(low.includes('price')||low.includes('cost')||low.includes('much')) ans="Forex Beginner R1,499, Stocks Masterclass R2,499, Patrex Pro R999/month. All in Rand. Pay with PayFast, Yoco, Ozow or SnapScan.";
+if(low.includes('where')||low.includes('based')||low.includes('location')) ans="We are based in Johannesburg, South Africa 🇿🇦 Serving all of SA and the world.";
+if(low.includes('pay')||low.includes('payment')) ans="We accept PayFast, Yoco, Ozow, SnapScan, Capitec Pay and EFT. All secure, all in Rand.";
+setTimeout(()=>{m.innerHTML+='<div class="msg ai">'+ans+'</div>';m.scrollTop=m.scrollHeight},600);
+document.getElementById('q').value='';m.scrollTop=m.scrollHeight;
+}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter') ask()});
+</script>
+</body>
+</html>
